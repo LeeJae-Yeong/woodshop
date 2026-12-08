@@ -175,12 +175,15 @@
         <div class="map">지도 자리</div>
       </div>
 
-      <!-- 문의 양식: README의 'Formspree 연결' 참고. action 의 YOUR_FORM_ID 를 바꿔야 실제로 전송됩니다 -->
-      <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data">
+      <!-- 문의 양식: Formspree 로 전송되어 등록한 이메일로 전달됩니다 -->
+      <form class="form" action="https://formspree.io/f/xqpbawdj" method="POST">
+        <input type="hidden" name="_subject" value="[홈페이지] 새 문의가 도착했습니다">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="row">
           <label>이름<input type="text" name="name" required autocomplete="name"></label>
           <label>연락처<input type="tel" name="phone" required autocomplete="tel"></label>
         </div>
+        <label>이메일 (선택)<input type="email" name="email" autocomplete="email"></label>
         <label>문의 유형
           <select name="type">
             <option>가구 주문 제작</option>
@@ -191,7 +194,7 @@
         <label>문의 내용
           <textarea name="message" rows="6" required placeholder="원하는 가구 종류, 대략적인 크기, 희망 일정 등을 적어 주세요."></textarea>
         </label>
-        <label>참고 사진 (선택)<input type="file" name="attachment" accept="image/*"></label>
+        <p class="muted">참고 사진은 인스타그램 <a href="https://instagram.com/[인스타그램 아이디]" target="_blank" rel="noopener">DM</a>으로 보내 주세요.</p>
         <button type="submit" class="btn btn-primary">문의 보내기</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
