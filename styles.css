@@ -103,6 +103,9 @@ h2 { font-family: var(--serif); font-size: clamp(28px, 4vw, 36px); font-weight: 
 .form button { align-self: flex-start; padding: 0 36px; font-size: 16px; }
 .form-status { font-size: 15px; min-height: 1.6em; }
 .req { color: var(--accent); font-weight: 500; }
+.field-error { margin: 0; font-size: 13px; font-weight: 500; color: #B3261E; }
+.field-error:empty { display: none; }
+.form [aria-invalid="true"] { border-color: #B3261E; background: #FDF6F5; }
 .form-note { font-size: 15px; line-height: 1.7; color: var(--ink-2); background: var(--bg); padding: 14px 16px; }
 .form-note a { color: var(--accent); font-weight: 500; }
 

@@ -176,7 +176,7 @@
       </div>
 
       <!-- 문의 양식: Formspree 로 전송되어 등록한 이메일로 전달됩니다 -->
-      <form class="form" action="https://formspree.io/f/xqpbawdj" method="POST">
+      <form class="form" action="https://formspree.io/f/xqpbawdj" method="POST" novalidate>
         <input type="hidden" name="_subject" value="[홈페이지] 새 문의가 도착했습니다">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="row">
@@ -191,7 +191,7 @@
             <option>기타</option>
           </select>
         </label>
-        <label>문의 내용
+        <label><span>문의 내용 <span class="req">(필수)</span></span>
           <textarea name="message" rows="6" required placeholder="원하는 가구 종류, 대략적인 크기, 희망 일정 등을 적어 주세요."></textarea>
         </label>
         <p class="form-note">참고 이미지는 문의하신 <strong>이름을 포함하여</strong> 인스타그램 <a href="https://instagram.com/wo_odtailor" target="_blank" rel="noopener">@wo_odtailor</a>로 DM 주시면 확인해 보겠습니다.</p>

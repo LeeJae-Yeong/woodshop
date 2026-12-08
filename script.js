@@ -20,9 +20,59 @@ filters.forEach((btn) => {
 const form = document.querySelector('.form');
 const status = document.querySelector('.form-status');
 
+// 입력 검사 규칙: 비어 있거나 형식이 틀리면 해당 문구를 칸 아래에 보여 줍니다
+const rules = {
+  name: (v) => (v ? '' : '이름을 입력해 주세요.'),
+  phone: (v) => {
+    if (!v) return '연락처를 입력해 주세요.';
+    const digits = v.replace(/[\s-]/g, '');
+    return /^0\d{8,10}$/.test(digits) ? '' : '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)';
+  },
+  email: (v) => (!v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : '이메일 주소 형식이 올바르지 않습니다.'),
+  message: (v) => (v ? '' : '문의 내용을 입력해 주세요.'),
+};
+
+function showError(field, msg) {
+  let err = document.getElementById(`err-${field.name}`);
+  if (!err) {
+    err = document.createElement('p');
+    err.id = `err-${field.name}`;
+    err.className = 'field-error';
+    field.insertAdjacentElement('afterend', err);
+    field.setAttribute('aria-describedby', err.id);
+  }
+  err.textContent = msg;
+  field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+function validateField(field) {
+  const msg = rules[field.name](field.value.trim());
+  showError(field, msg);
+  return !msg;
+}
+
 if (form) {
+  Object.keys(rules).forEach((name) => {
+    const field = form.elements[name];
+    // 한 번 오류가 난 칸은 고치는 즉시 문구가 사라집니다
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+    field.addEventListener('blur', () => {
+      if (field.value.trim()) validateField(field);
+    });
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const invalid = Object.keys(rules)
+      .map((name) => form.elements[name])
+      .filter((field) => !validateField(field));
+    if (invalid.length) {
+      status.textContent = '';
+      invalid[0].focus();
+      return;
+    }
     if (form.action.includes('YOUR_FORM_ID')) {
       status.textContent = '아직 문의 양식이 연결되지 않았습니다. 전화나 인스타그램으로 문의해 주세요.';
       return;
