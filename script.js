@@ -1,6 +1,51 @@
+// 헤더: 첫 화면을 지나면 배경이 생깁니다
+const header = document.querySelector('[data-header]');
+const hero = document.querySelector('.hero');
+const setHeader = () => {
+  const limit = hero ? hero.offsetHeight - 80 : 40;
+  header.classList.toggle('is-solid', window.scrollY > limit);
+};
+setHeader();
+window.addEventListener('scroll', setHeader, { passive: true });
+
+// 모바일 메뉴
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.getElementById('nav-menu');
+const setMenu = (open) => {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  menu.classList.toggle('is-open', open);
+  header.classList.toggle('menu-open', open);
+};
+toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// 스크롤하면 부드럽게 나타나기
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  // 같은 줄에 있는 요소들은 조금씩 시차를 두고 나타납니다
+  document.querySelectorAll('.pillars, .gallery, .steps, .hero-inner').forEach((group) => {
+    group.querySelectorAll('.reveal').forEach((el, i) => el.style.setProperty('--d', `${(i % 3) * 0.12}s`));
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add('is-visible'));
+}
+
 // 작품 갤러리 분류 필터
 const filters = document.querySelectorAll('.filter');
+const gallery = document.querySelector('.gallery');
 const works = document.querySelectorAll('.work');
+gallery.classList.add('is-all');
 
 filters.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -10,11 +55,34 @@ filters.forEach((btn) => {
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    gallery.classList.toggle('is-all', cat === 'all');
     works.forEach((w) => {
-      w.hidden = cat !== 'all' && w.dataset.cat !== cat;
+      const show = cat === 'all' || w.dataset.cat === cat;
+      w.hidden = !show;
+      w.classList.add('is-visible');
+      w.classList.remove('is-shown');
+      if (show) { void w.offsetWidth; w.classList.add('is-shown'); }
     });
   });
 });
+
+// 작품 크게 보기
+const lightbox = document.querySelector('.lightbox');
+if (lightbox && typeof lightbox.showModal === 'function') {
+  const lbImg = lightbox.querySelector('img');
+  const lbCap = lightbox.querySelector('figcaption');
+  document.querySelectorAll('.work-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.querySelector('.work-title').textContent;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+}
 
 // 문의 양식: 페이지 이동 없이 전송하고 결과를 보여 줍니다
 const form = document.querySelector('.form');
