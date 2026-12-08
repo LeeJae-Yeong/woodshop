@@ -180,8 +180,8 @@
         <input type="hidden" name="_subject" value="[홈페이지] 새 문의가 도착했습니다">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="row">
-          <label>이름<input type="text" name="name" required autocomplete="name"></label>
-          <label>연락처<input type="tel" name="phone" required autocomplete="tel"></label>
+          <label><span>이름 <span class="req">(필수)</span></span><input type="text" name="name" required autocomplete="name"></label>
+          <label><span>연락처 <span class="req">(필수)</span></span><input type="tel" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></label>
         </div>
         <label>이메일 (선택)<input type="email" name="email" autocomplete="email"></label>
         <label>문의 유형
@@ -194,7 +194,7 @@
         <label>문의 내용
           <textarea name="message" rows="6" required placeholder="원하는 가구 종류, 대략적인 크기, 희망 일정 등을 적어 주세요."></textarea>
         </label>
-        <p class="muted">참고 사진은 인스타그램 <a href="https://instagram.com/wo_odtailor" target="_blank" rel="noopener">DM</a>으로 보내 주세요.</p>
+        <p class="form-note">참고 이미지는 문의하신 <strong>이름을 포함하여</strong> 인스타그램 <a href="https://instagram.com/wo_odtailor" target="_blank" rel="noopener">@wo_odtailor</a>로 DM 주시면 확인해 보겠습니다.</p>
         <button type="submit" class="btn btn-primary">문의 보내기</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
